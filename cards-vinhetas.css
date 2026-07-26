@@ -1,0 +1,267 @@
+/* ==============================================
+   CARDS COM VINHETAS + BADGES EXCLUSIVOS
+   ============================================== */
+
+.gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagem do card */
+.gallery-item-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    position: relative;
+}
+
+/* VINHETA DE CIMA - Gradiente escuro no topo */
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(
+        180deg, 
+        rgba(0, 0, 0, 0.7) 0%, 
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* VINHETA DE BAIXO - Gradiente escuro embaixo */
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    background: linear-gradient(
+        0deg, 
+        rgba(0, 0, 0, 0.8) 0%, 
+        rgba(0, 0, 0, 0.5) 40%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Prompt Label (título no topo) */
+.prompt-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 70px;  /* Espaço para o badge */
+    z-index: 2;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+/* ============================================
+   BADGES - CANTO SUPERIOR ESQUERDO (BRANCO)
+   ============================================ */
+
+/* Premium Badge - BRANCO */
+.premium-badge {
+    position: absolute;
+    top: 60px;  /* Abaixo do título */
+    left: 16px;  /* Canto esquerdo */
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    color: #0b1220;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* NEW Badge - Verde */
+.badge-new {
+    position: absolute;
+    top: 60px;  /* Mesma posição que PREMIUM */
+    left: 16px;
+    z-index: 3;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* UPDATED Badge - Azul */
+.badge-updated {
+    position: absolute;
+    top: 60px;  /* Mesma posição que PREMIUM e NEW */
+    left: 16px;
+    z-index: 3;
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Like Button - CANTO DIREITO (sem conflito!) */
+.like-btn {
+    position: absolute;
+    bottom: 80px;
+    right: 16px;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.like-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.like-btn.liked {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* Gallery Item Content (parte de baixo) */
+.gallery-item-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Title no conteúdo */
+.gallery-item-title {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    display: none; /* Esconder porque já temos prompt-label */
+}
+
+/* Footer com botões */
+.gallery-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+/* Copy Button */
+.copy-btn {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.copy-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.copy-btn.copied {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Creator Link */
+.creator-link {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.creator-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .gallery-item-image {
+        height: 240px;
+    }
+    
+    .prompt-label {
+        font-size: 14px;
+    }
+    
+    .copy-btn,
+    .creator-link {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    .premium-badge,
+    .badge-new,
+    .badge-updated {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TEST REFERENCE IMAGE</title>
+    <style>
+        body { padding: 40px; font-family: Arial; }
+        .test { margin: 20px 0; padding: 20px; border: 2px solid #000; }
+        img { max-width: 300px; border: 3px solid blue; }
+        .fail { border-color: red !important; }
+    </style>
+</head>
+<body>
+    <h1>🔍 TEST - Qual caminho funciona?</h1>
+    
+    <div class="test">
+        <h3>Teste 1: assets/images/cartoons/img_cartoon_reference.png</h3>
+        <img src="assets/images/cartoons/img_cartoon_reference.png" 
+             onerror="this.classList.add('fail'); this.alt='❌ FAILED'">
+    </div>
+    
+    <div class="test">
+        <h3>Teste 2: ./assets/images/cartoons/img_cartoon_reference.png</h3>
+        <img src="./assets/images/cartoons/img_cartoon_reference.png" 
+             onerror="this.classList.add('fail'); this.alt='❌ FAILED'">
+    </div>
+    
+    <div class="test">
+        <h3>Teste 3: /assets/images/cartoons/img_cartoon_reference.png</h3>
+        <img src="/assets/images/cartoons/img_cartoon_reference.png" 
+             onerror="this.classList.add('fail'); this.alt='❌ FAILED'">
+    </div>
+    
+    <div class="test">
+        <h3>Teste 4: Cloudinary (deve funcionar)</h3>
+        <img src="https://res.cloudinary.com/dqfd9fctj/image/upload/v1766697314/gu3nk1xjwekya5rel46x.jpg" 
+             onerror="this.classList.add('fail'); this.alt='❌ FAILED'">
+    </div>
+    
+    <script>
+        setTimeout(() => {
+            const images = document.querySelectorAll('img');
+            images.forEach((img, i) => {
+                if (!img.complete || img.naturalHeight === 0) {
+                    console.error('Image', i+1, 'failed:', img.src);
+                    img.classList.add('fail');
+                } else {
+                    console.log('Image', i+1, 'OK:', img.src);
+                }
+            });
+        }, 2000);
+    </script>
+</body>
+</html>

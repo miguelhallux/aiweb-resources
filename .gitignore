@@ -1,0 +1,17 @@
+# Sensitive credentials / deployment config
+.vscode/sftp.json
+config.php
+includes/db_connection.php
+
+# Full database dump (contains user emails and password hashes)
+sql/sql_dum.sql
+
+# Logs
+*.log
+php_errorlog
+error_log.txt
+edit_log_*.txt
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,275 @@
+<?php 
+$page = 'logo-art';
+require_once '_load_config.php';
+
+$db = getDB();
+
+try {
+    // Buscar prompts COM BADGE EXCLUSIVO (apenas 1 badge por prompt)
+    $stmt = $db->prepare("
+        SELECT 
+            p.*,
+            u.username,
+            c.name as category_name,
+            GROUP_CONCAT(DISTINCT CONCAT(t.tag_type, ':', t.tag_value) SEPARATOR '|') as all_tags,
+            TIMESTAMPDIFF(SECOND, p.created_at, p.updated_at) as seconds_diff,
+            IF(TIMESTAMPDIFF(SECOND, p.created_at, p.updated_at) > 5 AND TIMESTAMPDIFF(DAY, p.updated_at, NOW()) <= 7, 1, 0) as is_recently_updated,
+            IF(TIMESTAMPDIFF(DAY, p.created_at, NOW()) <= 7, 1, 0) as is_new,
+            -- Badge exclusivo: PREMIUM > UPDATED > NEW (ordem correta!)
+            CASE 
+                WHEN p.is_premium = 1 THEN 'premium'
+                WHEN TIMESTAMPDIFF(SECOND, p.created_at, p.updated_at) > 5 
+                     AND TIMESTAMPDIFF(DAY, p.updated_at, NOW()) <= 7 THEN 'updated'
+                WHEN TIMESTAMPDIFF(DAY, p.created_at, NOW()) <= 7 THEN 'new'
+                ELSE NULL
+            END as badge_type
+        FROM prompts p
+        LEFT JOIN users u ON p.user_id = u.id
+        LEFT JOIN categories c ON p.category_id = c.id
+        LEFT JOIN prompt_tags pt ON p.id = pt.prompt_id
+        LEFT JOIN tags t ON pt.tag_id = t.id
+        WHERE c.slug = 'logo-art' AND p.status = 'approved'
+        GROUP BY p.id
+        ORDER BY p.updated_at DESC
+    ");
+    $stmt->execute();
+    $prompts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Buscar categoria ID
+    $stmt = $db->prepare("SELECT id FROM categories WHERE slug = 'logo-art'");
+    $stmt->execute();
+    $category_id = $stmt->fetchColumn();
+    
+    // Buscar TODAS as tags disponíveis para esta categoria
+    $stmt = $db->prepare("
+        SELECT DISTINCT tag_type, tag_value
+        FROM tags
+        WHERE category_id = ?
+        ORDER BY tag_type, tag_value
+    ");
+    $stmt->execute([$category_id]);
+    $available_tags = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Organizar tags por tipo
+    $tags_by_type = [];
+    foreach ($available_tags as $tag) {
+        $tags_by_type[$tag['tag_type']][] = $tag['tag_value'];
+    }
+    
+} catch (Exception $e) {
+    $prompts = [];
+    $tags_by_type = [];
+    error_log("Error loading cartoons: " . $e->getMessage());
+}
+
+$hasPrompts = count($prompts) > 0;
+
+// Labels para os grupos de tags
+$tag_labels = [
+    'animation_styles' => 'Animation Styles',
+    'character_types' => 'Character Types',
+    'art_style' => 'Art Style',
+    'mood_tone' => 'Mood & Tone'
+];
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Art — Aiweb Prompts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800;850&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="images.css">
+    <style>
+        /* Switch Premium */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #e0e8f0;
+            transition: 0.3s;
+            border-radius: 9999px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #10b981;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+        
+        .switch-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0b1220;
+        }
+    </style>
+</head>
+<body>
+    <?php include 'header.php'; ?>
+
+    <div class="page">
+        <div class="badge">LOGO ART GALLERY</div>
+        <h1 class="h1">Professional logo designs and brand identity concepts.</h1>
+        <p class="lead">From minimalist wordmarks to detailed emblems, explore logo prompts for every brand.</p>
+
+        <?php if (!$hasPrompts): ?>
+            <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 24px; margin: 40px 0;">
+                <h3 style="font-size: 24px; color: #0b1220; margin-bottom: 12px;">📭 No logos yet</h3>
+                <p style="color: #64748b; margin-bottom: 20px;">Import your CSV to see prompts here!</p>
+                <p style="color: #94a3b8; font-size: 14px;">Total in database: <?php echo count($prompts); ?></p>
+            </div>
+        <?php else: ?>
+            <div class="filterCard">
+                <div class="filterTop">
+                    <div class="filterBadge">REFINE GALLERY</div>
+                    <h2 class="filterTitle">Filter logos by style and purpose</h2>
+                    <p class="filterSub">Total: <?php echo count($prompts); ?> prompts</p>
+                </div>
+
+                <div class="searchWrap">
+                    <svg class="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="searchInput" placeholder="Search titles, creators, or prompts" id="searchInput">
+                </div>
+
+                <div class="chipRow">
+                    <div class="chip is-active" data-filter="time" data-value="all">All time</div>
+                    <div class="chip" data-filter="time" data-value="24h">Last 24 hours</div>
+                    <div class="chip" data-filter="time" data-value="7d">Last 7 days</div>
+                    <div class="chip" data-filter="time" data-value="30d">Last 30 days</div>
+                    <div class="chip" data-filter="time" data-value="90d">Last 90 days</div>
+                </div>
+
+                <!-- SWITCH PREMIUM -->
+                <div class="switch-row">
+                    <label class="switch">
+                        <input type="checkbox" id="premiumSwitch" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <label for="premiumSwitch" class="switch-label" style="cursor: pointer;">
+                        <svg style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:4px;" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        Show Premium Prompts
+                    </label>
+                </div>
+
+                <?php if (!empty($tags_by_type)): ?>
+                <div class="groups">
+                    <?php foreach ($tags_by_type as $type => $tags): ?>
+                    <div class="group">
+                        <h3 class="groupTitle"><?php echo isset($tag_labels[$type]) ? $tag_labels[$type] : ucwords(str_replace('_', ' ', $type)); ?></h3>
+                        <div class="tagWrap">
+                            <?php foreach ($tags as $tag_value): ?>
+                            <div class="tag" data-tag="<?php echo htmlspecialchars($tag_value); ?>">
+                                <?php echo ucwords(str_replace('-', ' ', $tag_value)); ?>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="gallery-results">
+                <div class="gallery" id="gallery"></div>
+                <div class="loading" id="loading" style="display:none;">Loading more...</div>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <?php include 'footer.php'; ?>
+
+    <?php if ($hasPrompts): ?>
+    <script>
+        console.log('🔧 Injecting cartoons data from database...');
+        
+        var galleryItems = [
+            <?php foreach ($prompts as $index => $prompt): 
+                // Parse tags from novo sistema
+                $tags = [];
+                if (!empty($prompt['all_tags'])) {
+                    $tag_pairs = explode('|', $prompt['all_tags']);
+                    foreach ($tag_pairs as $pair) {
+                        $parts = explode(':', $pair);
+                        if (count($parts) === 2) {
+                            $tags[] = strtolower(trim($parts[1]));
+                        }
+                    }
+                }
+                
+                // Calculate time category
+                $created = strtotime($prompt['created_at']);
+                $now = time();
+                $diff = $now - $created;
+                if ($diff < 86400) $timeCategory = '24h';
+                elseif ($diff < 604800) $timeCategory = '7d';
+                elseif ($diff < 2592000) $timeCategory = '30d';
+                elseif ($diff < 7776000) $timeCategory = '90d';
+                else $timeCategory = 'all';
+            ?>
+            {
+                id: <?php echo $prompt['id']; ?>,
+                title: <?php echo json_encode($prompt['title'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>,
+                description: <?php echo json_encode($prompt['description'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>,
+                image: <?php echo json_encode($prompt['image_url']); ?>,
+                likes: "<?php echo $prompt['likes_count']; ?>",
+                creator: <?php echo json_encode($prompt['username'] ?? 'Admin'); ?>,
+                premium: <?php echo $prompt['is_premium'] ? 'true' : 'false'; ?>,
+                tags: <?php echo json_encode($tags); ?>,
+                time: "<?php echo $timeCategory; ?>",
+                badgeType: <?php echo json_encode($prompt['badge_type']); ?>
+            }<?php if ($index < count($prompts) - 1) echo ','; ?>
+            <?php endforeach; ?>
+        ];
+        
+        console.log('✅ Loaded', galleryItems.length, 'logos from database');
+        console.log('📊 Sample:', galleryItems[0]);
+    </script>
+    <?php endif; ?>
+    
+    <script src="logo-art-gallery.js"></script>
+</body>
+</html>

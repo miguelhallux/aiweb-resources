@@ -1,0 +1,196 @@
+{
+    "header": {
+        "logo_text": "Aiweb Prompts",
+        "logo_path": "logo.png",
+        "nav_items": [
+            {
+                "label": "Home",
+                "url": "index.php",
+                "page": "home"
+            },
+            {
+                "label": "Photo Art",
+                "url": "photo-art.php",
+                "page": "photo-art"
+            },
+            {
+                "label": "Cartoons",
+                "url": "cartoons.php",
+                "page": "cartoons"
+            },
+            {
+                "label": "Ilustration",
+                "url": "ilustration.php",
+                "page": "ilustration"
+            },
+            {
+                "label": "Digital Art",
+                "url": "digital-art.php",
+                "page": "digital-art"
+            },
+            {
+                "label": "Logo Art",
+                "url": "logo-art.php",
+                "page": "logos-art"
+            },
+            {
+                "label": "AD-Creative",
+                "url": "ad-creative.php",
+                "page": "ad-creative"
+            },
+            {
+                "label": "Videos",
+                "url": "videos.php",
+                "page": "videos"
+            }
+        ],
+        "cta_text": "Submit Prompt",
+        "cta_url": "submit.php",
+        "top_bar": {
+            "enabled": true,
+            "text": "✨ Aiweb - Portal de Inteligencia Artificial com Todas as novidades ",
+            "sponsor_text": "Patrocinado",
+            "ad_text": "Advertise here",
+            "ad_url": "https:\/\/dev.aiweb.pt\/"
+        }
+    },
+    "footer": {
+        "logo_text": "Aiweb.pt",
+        "logo_path": "assets\/images\/logo_white.png",
+        "tagline": "Discover, share, and create amazing AI prompts for images and videos.",
+        "social_links": [
+            {
+                "name": "Twitter",
+                "url": "https:\/\/dev.aiweb.pt\/",
+                "icon": "twitter"
+            },
+            {
+                "name": "Instagram",
+                "url": "https:\/\/dev.aiweb.pt\/",
+                "icon": "instagram"
+            },
+            {
+                "name": "LinkedIn",
+                "url": "https:\/\/dev.aiweb.pt\/",
+                "icon": "linkedin"
+            },
+            {
+                "name": "Discord",
+                "url": "https:\/\/dev.aiweb.pt\/",
+                "icon": "discord"
+            }
+        ],
+        "columns": [
+            {
+                "title": "Features",
+                "links": [
+                    {
+                        "label": "Photo Art Prompts",
+                        "url": "photo-art.php"
+                    },
+                    {
+                        "label": "Cartoon Prompts",
+                        "url": "cartoons.php"
+                    },
+                    {
+                        "label": "Ilustration",
+                        "url": "ilustration.php"
+                    },
+                    {
+                        "label": "Digital Art",
+                        "url": "digital-art.php"
+                    },
+                    {
+                        "label": "Logo Art",
+                        "url": "logo-art.php"
+                    },
+                    {
+                        "label": "Video Prompts",
+                        "url": "videos.php"
+                    }
+                ]
+            },
+            {
+                "title": "Tools",
+                "links": [
+                    {
+                        "label": "Background Remover",
+                        "url": "https:\/\/picsart.com\/background-remover\/",
+                        "external": true
+                    },
+                    {
+                        "label": "Image Enhancer",
+                        "url": "https:\/\/picsart.com\/ai-image-enhancer\/",
+                        "external": true
+                    }
+                ]
+            },
+            {
+                "title": "Resources",
+                "links": [
+                    {
+                        "label": "Blog",
+                        "url": "https:\/\/solardospetiscos.pt",
+                        "external": true
+                    },
+                    {
+                        "label": "Community",
+                        "url": "#"
+                    },
+                    {
+                        "label": "Tutorials",
+                        "url": "#"
+                    },
+                    {
+                        "label": "FAQ",
+                        "url": "faq.php"
+                    },
+                    {
+                        "label": "Help Center",
+                        "url": "#"
+                    }
+                ]
+            },
+            {
+                "title": "Company",
+                "links": [
+                    {
+                        "label": "About Us",
+                        "url": "#"
+                    },
+                    {
+                        "label": "Contact",
+                        "url": "#"
+                    },
+                    {
+                        "label": "Careers",
+                        "url": "#"
+                    },
+                    {
+                        "label": "Privacy Policy",
+                        "url": "privacy-policy.php"
+                    },
+                    {
+                        "label": "Terms of Service",
+                        "url": "terms-of-service.php"
+                    }
+                ]
+            }
+        ],
+        "copyright": "© 2025 Aiweb.pt. All rights reserved.",
+        "bottom_links": [
+            {
+                "label": "Privacy",
+                "url": "privacy-policy.php"
+            },
+            {
+                "label": "Terms",
+                "url": "terms-of-service.php"
+            },
+            {
+                "label": "Cookies",
+                "url": "#"
+            }
+        ]
+    }
+}
